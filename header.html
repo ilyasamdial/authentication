@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+        }
+        header {
+            margin: .5px;
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            align-items: center;
+            background-color: bisque;
+        }
+
+        header div #outputImage {
+            height: 80px;
+            width: 80px;
+            border: 1.5px solid white;
+        }
+        form input{
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+
+        <div id="imageArea">
+            <img id="outputImage" src="default-avatar.png" alt="Profile Image">
+        </div>
+        <form action="" method="post" style="margin-top: 20px;">
+            <input type="submit" name="logout" value="Logout">
+        </form>
+    </header>
+    <script>
+        window.onload = function () {
+            const imageData = localStorage.getItem('userPhoto');
+
+            if (imageData) {
+                document.getElementById('outputImage').src = imageData;
+            } else {
+                console.log("No image found. Using default.");
+            }
+        };
+    </script>
+</body>
+
+</html>
